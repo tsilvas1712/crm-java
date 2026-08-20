@@ -19,6 +19,13 @@
   </properties>
 
 <dependencies>
+  <!-- Micro-framework HTTP usado para as rotas da aplicação -->
+  <dependency>
+      <groupId>com.sparkjava</groupId>
+      <artifactId>spark-core</artifactId>
+      <version>2.9.4</version>
+  </dependency>
+
         <!-- ORM ActiveJDBC (Padrão Active Record do Laravel) -->
         <dependency>
             <groupId>org.javalite</groupId>
@@ -46,6 +53,19 @@
             <artifactId>slf4j-simple</artifactId>
             <version>2.0.12</version>
         </dependency>
+        <!-- Core do Flyway para gerenciar migrações de banco -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-core</artifactId>
+            <version>10.11.0</version>
+        </dependency>
+        <!-- Suporte do Flyway para o PostgreSQL -->
+        <dependency>
+            <groupId>org.flywaydb</groupId>
+            <artifactId>flyway-database-postgresql</artifactId>
+            <version>10.11.0</version>
+        </dependency>
+
     </dependencies>
   
   <build>
