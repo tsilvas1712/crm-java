@@ -19,6 +19,14 @@
   </properties>
 
 <dependencies>
+  <!-- Testes unitários -->
+  <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
+      <scope>test</scope>
+  </dependency>
+
   <!-- Micro-framework HTTP usado para as rotas da aplicação -->
   <dependency>
       <groupId>com.sparkjava</groupId>
