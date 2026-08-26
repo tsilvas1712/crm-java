@@ -13,6 +13,17 @@ Contém as abstrações compartilhadas:
 - `Views`: renderiza templates Thymeleaf, aplica o layout padrão e oferece `renderStandalone`.
 - `Controller`: classe-base dos controllers HTTP.
 - `Model`: classe-base dos modelos de domínio.
+- `database`: configuração JDBC e execução das migrações Flyway.
+- `repository`: contrato de acesso a dados.
+- `service`: contrato da camada de regras de negócio.
+
+### `repositories`
+
+Implementam o acesso ao banco usando JDBC. Repositories não conhecem HTTP, templates ou regras de apresentação.
+
+### `services`
+
+Concentram validações e regras de negócio, delegando a persistência aos repositories. Controllers chamam services quando uma requisição precisa ler ou alterar dados de domínio.
 
 ### `routes`
 
@@ -40,6 +51,8 @@ Templates Thymeleaf. Views normais são fragmentos `content` inseridos em `layou
 GET /relatorios
   -> AppRoutes
   -> RelatoriosController.index()
+  -> RelatoriosService
+  -> RelatoriosRepository
   -> RelatoriosView.index(data)
   -> Views.render("relatorios/index", data)
   -> layouts/main.html + relatorios/index.html
@@ -54,6 +67,8 @@ GET /relatorios
 - O layout padrão fica em `templates/layouts/main.html`.
 - Páginas sem layout usam `renderStandalone`.
 - Novos models devem estender `core.Model`.
+- Controllers não acessam repositories diretamente; usam services.
+- Repositories são responsáveis somente por consultas e persistência JDBC.
 
 ## Hot reload
 

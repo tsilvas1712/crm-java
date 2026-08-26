@@ -1,0 +1,58 @@
+<main xmlns:th="http://www.thymeleaf.org" th:fragment="content">
+    <div class="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div class="flex-1 min-w-0">
+            <h2 class="text-2xl font-bold leading-7 text-slate-900 sm:text-3xl sm:truncate">Painel Geral de Tenants
+            </h2>
+            <p class="mt-1 text-sm text-slate-500"></p>
+        </div>
+        <div>
+
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                        <th:block th:replace="~{fragments/heroicons :: buildingOffice2('h-6 w-6')}"></th:block>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="truncate text-sm font-medium text-slate-500">Total de Tenants</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-slate-900" th:text="${totalTenants}">0</dd>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div
+                            class="flex h-11 w-11 items-center justify-center rounded-md bg-emerald-50 text-emerald-700">
+                        <th:block th:replace="~{fragments/heroicons :: plusCircle('h-6 w-6')}"></th:block>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="truncate text-sm font-medium text-slate-500">Tenants Ativos</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-emerald-600" th:text="${totalTenantsAtivos}">0</dd>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+            <div class="p-5">
+                <div class="flex items-center">
+                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-sky-50 text-sky-700">
+                        <th:block th:replace="~{fragments/heroicons :: chartBarSquare('h-6 w-6')}"></th:block>
+                    </div>
+                    <div class="ml-4 w-0 flex-1">
+                        <dt class="truncate text-sm font-medium text-slate-500">Tenants Inativos</dt>
+                        <dd class="mt-1 text-3xl font-semibold text-sky-600" th:text="${totalTenantsInativos}">0</dd>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

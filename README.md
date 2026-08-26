@@ -69,6 +69,7 @@ src/main/java/br/com/ntsistemasweb/
 
 src/main/resources/templates/
 ├── layouts/main.html                # Layout padrão com sidebar e header
+├── fragments/heroicons.html         # Fragmentos reutilizáveis de ícones Heroicons
 ├── dashboard.html                   # Fragmento da dashboard
 └── clientes/formulario.html         # Fragmento do formulário
 ```
@@ -189,6 +190,18 @@ Edite `src/main/resources/templates/layouts/main.html` e adicione um link dentro
 
 O controller deve enviar `activePath` com o mesmo valor da URL para o item ficar destacado.
 
+## Heroicons no HTML
+
+Os ícones Heroicons estão disponíveis em `src/main/resources/templates/fragments/heroicons.html` como fragmentos Thymeleaf, para uso direto em qualquer template.
+
+Exemplo:
+
+```html
+<th:block th:replace="~{fragments/heroicons :: home('mr-2 h-5 w-5')}"></th:block>
+```
+
+O texto passado no fragmento é a classe CSS aplicada no `<svg>` para controlar tamanho, margem e cor com Tailwind.
+
 ## Páginas sem o layout
 
 Para login, recuperação de senha, páginas públicas ou erros que não devem ter sidebar, use `renderStandalone` na view:
@@ -216,11 +229,32 @@ public class Cliente extends Model {
 }
 ```
 
-A integração de persistência deve ser adicionada nos models ou em uma camada de repositórios quando o fluxo de banco for implementado.
+A persistência é feita pela camada `repositories`, enquanto `services` concentra as regras de negócio e validações. Os models são POJOs de domínio e estendem `core.Model`.
 
 ## Banco e migrações
 
-O projeto já possui PostgreSQL e Flyway no `pom.xml`. Migrações podem ser organizadas em:
+O projeto usa PostgreSQL via JDBC e executa automaticamente as migrações Flyway antes de iniciar o servidor. A configuração local padrão está em `src/main/resources/application.properties`:
+
+```properties
+db.url=jdbc:postgresql://localhost:5432/nt_crm
+db.username=postgres
+```
+
+Não versione senhas. Configure a credencial do PostgreSQL por variável de ambiente antes de iniciar a aplicação:
+
+```bash
+export DB_PASSWORD='sua-senha-local'
+```
+
+Também é possível sobrescrever URL e usuário com `DB_URL` e `DB_USERNAME`.
+
+Crie o banco local uma única vez:
+
+```bash
+createdb -U postgres nt_crm
+```
+
+Ao executar `mvn compile exec:java`, o Flyway criará a tabela `clientes` a partir das migrações em:
 
 ```text
 src/main/resources/db/migration/

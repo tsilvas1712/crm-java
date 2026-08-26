@@ -5,6 +5,13 @@ set -u
 project_root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$project_root"
 
+if ! command -v inotifywait >/dev/null 2>&1; then
+    echo "[dev] O comando inotifywait nao foi encontrado."
+    echo "[dev] Instale o pacote inotify-tools e execute este script novamente:"
+    echo "[dev] sudo apt install inotify-tools"
+    exit 1
+fi
+
 app_pid=""
 
 stop_app() {

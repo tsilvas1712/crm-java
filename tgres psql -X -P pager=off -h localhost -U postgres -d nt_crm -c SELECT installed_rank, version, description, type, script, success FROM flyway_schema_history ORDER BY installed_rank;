@@ -1,0 +1,5 @@
+ installed_rank | version |     description      | type |            script            | success 
+----------------+---------+----------------------+------+------------------------------+---------
+              1 | 1       | create tenants table | SQL  | V1__create_tenants_table.sql | t
+(1 row)
+

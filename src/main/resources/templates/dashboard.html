@@ -9,7 +9,7 @@
         <div>
             <a href="/clientes/novo"
                 class="inline-flex items-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-700">
-                <span class="mr-2 text-lg leading-none">+</span> Cadastrar lead
+                <th:block th:replace="~{fragments/heroicons :: plus('mr-2 h-5 w-5')}"></th:block> Cadastrar lead
             </a>
         </div>
     </div>
@@ -19,8 +19,9 @@
         <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
             <div class="p-5">
                 <div class="flex items-center">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-xl text-teal-700">
-                        #</div>
+                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700">
+                        <th:block th:replace="~{fragments/heroicons :: userGroup('h-6 w-6')}"></th:block>
+                    </div>
                     <div class="ml-4 w-0 flex-1">
                         <dt class="truncate text-sm font-medium text-slate-500">Total de leads</dt>
                         <dd class="mt-1 text-3xl font-semibold text-slate-900" th:text="${totalLeads}">0</dd>
@@ -33,8 +34,9 @@
             <div class="p-5">
                 <div class="flex items-center">
                     <div
-                        class="flex h-11 w-11 items-center justify-center rounded-md bg-emerald-50 text-xl text-emerald-700">
-                        +</div>
+                        class="flex h-11 w-11 items-center justify-center rounded-md bg-emerald-50 text-emerald-700">
+                        <th:block th:replace="~{fragments/heroicons :: plusCircle('h-6 w-6')}"></th:block>
+                    </div>
                     <div class="ml-4 w-0 flex-1">
                         <dt class="truncate text-sm font-medium text-slate-500">Leads novos hoje</dt>
                         <dd class="mt-1 text-3xl font-semibold text-emerald-600" th:text="${leadsNovos}">0</dd>
@@ -46,7 +48,8 @@
         <div class="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
             <div class="p-5">
                 <div class="flex items-center">
-                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-sky-50 text-xl text-sky-700">%
+                    <div class="flex h-11 w-11 items-center justify-center rounded-md bg-sky-50 text-sky-700">
+                        <th:block th:replace="~{fragments/heroicons :: chartBarSquare('h-6 w-6')}"></th:block>
                     </div>
                     <div class="ml-4 w-0 flex-1">
                         <dt class="truncate text-sm font-medium text-slate-500">Taxa de conversão</dt>

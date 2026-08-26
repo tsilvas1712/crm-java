@@ -22,11 +22,15 @@
             </div>
 
             <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
-                <a class="rounded-md px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
-                    href="/">Cancelar</a>
+                <a class="inline-flex items-center rounded-md px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100"
+                    href="/">
+                    <th:block th:replace="~{fragments/heroicons :: xMark('mr-2 h-4 w-4')}"></th:block> Cancelar
+                </a>
                 <button
-                    class="rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
-                    type="submit">Salvar cliente</button>
+                    class="inline-flex items-center rounded-md bg-teal-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-teal-700"
+                    type="submit">
+                    <th:block th:replace="~{fragments/heroicons :: check('mr-2 h-4 w-4')}"></th:block> Salvar cliente
+                </button>
             </div>
         </form>
     </div>
